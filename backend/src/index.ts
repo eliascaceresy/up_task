@@ -1,4 +1,5 @@
-import connectDB from "../config/db";
+// Load dynamically so TypeScript does not include the config file outside src in its program.
+const connectDB = require("../config/db").default;
 import server from "./server";
 import colors from "colors";
 
