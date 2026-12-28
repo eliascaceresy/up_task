@@ -53,4 +53,22 @@ export default class ProjectController {
       console.log(error);
     }
   };
+
+  static delete = async (req: Request, res: Response) => {
+    console.log(req.params.id);
+    try {
+      const project = await Project.findById(req.params.id);
+
+      if (!project) {
+        res.status(404).json({ error: "Proyecto no encontrado" });
+        return;
+      }
+
+      await project.deleteOne();
+
+      res.json({ msg: "Proyecto eliminado" });
+    } catch (error) {
+      console.log(error);
+    }
+  };
 }
