@@ -28,11 +28,27 @@ export default class ProjectController {
       const project = await Project.findById(req.params.id);
 
       if (!project) {
-        res.status(404).json({ error: "projecto no encontrado" });
+        res.status(404).json({ error: "Proyecto no encontrado" });
         return;
       }
 
       res.json({ project });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  static update = async (req: Request, res: Response) => {
+    try {
+      const project = await Project.findById(req.params.id);
+
+      if (!project) {
+        res.status(404).json({ error: "Proyecto no encontrado" });
+        return;
+      }
+
+      const savedProject = await project.updateOne(req.body);
+      res.json({ project: savedProject });
     } catch (error) {
       console.log(error);
     }

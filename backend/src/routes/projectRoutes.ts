@@ -7,5 +7,6 @@ const router = Router();
 router.get("/", ProjectController.index);
 router.post("/", valdiateProject, handleInputErrors, ProjectController.create);
 router.get("/:id", validateId, handleInputErrors, ProjectController.show);
+router.put("/:id", validateId, valdiateProject, handleInputErrors, ProjectController.update);
 
 export default router;
