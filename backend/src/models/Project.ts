@@ -1,28 +1,37 @@
-import mongoose, { Document, Schema } from "mongoose";
+import mongoose, { Document, Schema, Types } from "mongoose";
+import { TaskType } from "./Task";
 
 export type ProjectType = Document & {
   name: string;
   client: string;
   description: string;
+  tasks: Types.ArraySubdocument<TaskType & Document>[];
 };
 
-const ProjectSchema: Schema = new Schema({
-  name: {
-    type: String,
-    required: true,
-    trim: true,
+const ProjectSchema: Schema = new Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    client: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    description: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    tasks: {
+      type: Types.ObjectId,
+      ref: "Task",
+    },
   },
-  client: {
-    type: String,
-    required: true,
-    trim: true,
-  },
-  description: {
-    type: String,
-    required: true,
-    trim: true,
-  },
-});
+  { timestamps: true },
+);
 
 const Project = mongoose.model<ProjectType>("Project", ProjectSchema);
 export default Project;
