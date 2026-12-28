@@ -16,3 +16,8 @@ export const handleInputErrors = (req: Request, res: Response, next: NextFunctio
   }
   next();
 };
+
+export const validateId = async (req: Request, res: Response, next: NextFunction) => {
+  await param("id").isMongoId().withMessage("ID no valido").run(req);
+  next();
+};

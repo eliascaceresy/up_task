@@ -21,4 +21,20 @@ export default class ProjectController {
       console.log(error);
     }
   };
+
+  static show = async (req: Request, res: Response) => {
+    console.log(req.params.id);
+    try {
+      const project = await Project.findById(req.params.id);
+
+      if (!project) {
+        res.status(404).json({ error: "projecto no encontrado" });
+        return;
+      }
+
+      res.json({ project });
+    } catch (error) {
+      console.log(error);
+    }
+  };
 }
