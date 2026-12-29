@@ -1,11 +1,11 @@
-import mongoose, { Document, Schema, Types } from "mongoose";
+import mongoose, { Document, Schema, Types, PopulatedDoc } from "mongoose";
 import { TaskType } from "./Task";
 
 export type ProjectType = Document & {
   name: string;
   client: string;
   description: string;
-  tasks: Types.ArraySubdocument<TaskType & Document>[];
+  tasks: PopulatedDoc<TaskType & Document>[];
 };
 
 const ProjectSchema: Schema = new Schema(
@@ -25,10 +25,12 @@ const ProjectSchema: Schema = new Schema(
       required: true,
       trim: true,
     },
-    tasks: {
-      type: Types.ObjectId,
-      ref: "Task",
-    },
+    tasks: [
+      {
+        type: Types.ObjectId,
+        ref: "Task",
+      },
+    ],
   },
   { timestamps: true },
 );
